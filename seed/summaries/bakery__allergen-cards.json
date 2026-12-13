@@ -1,0 +1,12 @@
+{
+  "title": "Allergen cards for every counter product",
+  "summary": "A customer's question about nuts in the seeded rye took two minutes to answer because the allergen sign by the till was out of date. The counter lead will own a printed allergen card for every product, reviewed every quarter.",
+  "decisions": [
+    "Print an allergen card for every product on the counter and review the cards every quarter."
+  ],
+  "open_loops": [
+    "Update the allergen sign by the till.",
+    "Print the first set of allergen cards for the counter."
+  ],
+  "corrections": []
+}

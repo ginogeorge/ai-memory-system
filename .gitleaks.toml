@@ -1,0 +1,13 @@
+title = "ai-memory-system"
+
+[extend]
+useDefault = true
+
+# The fake secrets the tests use to prove the redaction works are built, from pieces, in one
+# file. It is the only path allowed through; a secret anywhere else (other tests and the demo
+# included) fails the scan.
+[allowlist]
+description = "fake secrets built by the test helpers"
+paths = [
+  '''^tests/helpers\.py$''',
+]

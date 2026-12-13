@@ -1,0 +1,13 @@
+{
+  "title": "One month of flat-price tune-ups",
+  "summary": "After a month of flat-price tune-ups, more jobs are booked ahead and the Saturday queue is shorter. The price will rise slightly in November and a new sign goes in the window. Parts stay extra and are quoted before fitting.",
+  "decisions": [
+    "Raise the flat tune-up price slightly in November and keep the checklist the same."
+  ],
+  "open_loops": [
+    "Print the new flat-price tune-up sign for the window."
+  ],
+  "corrections": [
+    "The flat tune-up price includes a test ride but never parts; parts are always quoted before fitting."
+  ]
+}

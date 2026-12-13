@@ -1,0 +1,12 @@
+{
+  "title": "Rats near the compost and the plant-only rule",
+  "summary": "Rats were seen near the compost bins in October after people added leftovers. The garden will put up signs and the rule is plant waste only: no cooked food, meat or bread. A new lid for bin two will be ordered and the bins checked again in a month.",
+  "decisions": [
+    "Compost bins take plant waste only: no cooked food, no meat, no bread."
+  ],
+  "open_loops": [
+    "Order a new lid for compost bin two.",
+    "Check for rat sightings near the compost bins in a month."
+  ],
+  "corrections": []
+}

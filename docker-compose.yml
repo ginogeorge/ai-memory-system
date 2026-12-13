@@ -1,0 +1,85 @@
+# Run the memory system for real: Qdrant for vectors, optionally Ollama for embeddings,
+# and a small scheduler that runs the nightly jobs.
+#
+#   mkdir -p data                              # the runner writes here (as your user, see "user:" below)
+#   cp .env.example .env                       # then edit it: QDRANT_API_KEY is required
+#   (a random key: python -c "import secrets; print(secrets.token_hex(24))")
+#   docker compose up -d                       # qdrant + runner (embedder: hash, or voyage with a key)
+#   docker compose --profile ollama up -d      # also start Ollama and pull the embedding model
+#   docker compose run --rm runner python -m memory.seed     # load the sample (optional)
+#
+# Needs Docker Compose 2.24 or newer (for env_file with "required: false").
+# Qdrant always requires an API key: compose refuses to start without QDRANT_API_KEY in .env.
+# The image tags are pinned on purpose: a floating tag can change under you overnight.
+# Everything listens on 127.0.0.1 only. To expose a service, put a reverse proxy with
+# authentication in front of it; see docs/hosting.md.
+
+name: ai-memory-system
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in .env}
+      QDRANT__SERVICE__ENABLE_CORS: "false"
+
+  ollama:
+    image: ollama/ollama:0.40.22
+    profiles: ["ollama"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # One-shot: downloads the embedding model into the ollama volume, then exits.
+  ollama-pull:
+    image: ollama/ollama:0.40.22
+    profiles: ["ollama"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: "ollama:11434"
+    entrypoint: ["ollama", "pull", "nomic-embed-text"]
+    restart: "no"
+
+  runner:
+    image: python:3.12.16-slim
+    # Not root: the jobs run as your user, so files in ./data stay yours. Set MEMORY_UID and
+    # MEMORY_GID in .env if your user id is not 1000 (find it with "id -u" and "id -g").
+    user: "${MEMORY_UID:-1000}:${MEMORY_GID:-1000}"
+    working_dir: /app
+    command: ["python", "runner/schedule.py", "runner/crontab"]
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    volumes:
+      - .:/app:ro          # the code, read-only
+      - ./data:/app/data   # the only place the jobs write
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      MEMORY_DATA_DIR: /app/data
+      HOME: /tmp
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_API_KEY: ${QDRANT_API_KEY:?set QDRANT_API_KEY in .env}
+      OLLAMA_URL: http://ollama:11434
+      MEMORY_HTTP_TRUSTED_HOSTS: qdrant,ollama   # the private compose network; keys go over plain http only here
+
+volumes:
+  qdrant_data:
+  ollama_data:

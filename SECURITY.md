@@ -1,0 +1,13 @@
+# Security
+
+This repository is a template. It contains no credentials, hostnames, account numbers or real data. Every project, person, chat and document in `seed/` is invented, and every e-mail address uses `example.com`.
+
+- Keep real values in environment variables or a secrets manager, never in the repo. The code reads `QDRANT_API_KEY`, `VOYAGE_API_KEY`, `ANTHROPIC_API_KEY` and `PAPERLESS_TOKEN` from the environment, and never prints or logs them. `.env.example` holds placeholders only, and `.env` is ignored by git.
+- Your memory is private data: `data/`, the SQLite file and `vectors.json` are ignored by git. Never commit them, and never publish a backup of them.
+- Redaction runs before anything is stored, but a scanner cannot catch every secret. Do not paste secrets into chats you plan to keep, and read [`docs/privacy.md`](docs/privacy.md).
+- The SQL server for agents is read-only and the vector server has no delete tool, on purpose. Give an agent the `memory_writer` tools only when it needs to write.
+- The deny rules in `.claude/settings.json` and the `claude/hooks/protect_checks.py` hook let an agent write memory content but keep it from editing `memory/`, `memory_mcp/`, `tools/`, `runner/`, `examples/`, `schema/`, `checks/`, `tests/`, `.github/`, `.claude/`, `claude/hooks/`, `.git/`, `.gitleaks.toml`, `.gitignore`, `pyproject.toml`, `docker-compose.yml` and `.env.example` by accident. They are a guardrail, not a security boundary: the shell check is a heuristic. The hook runs with `onFailure: "block"` (Claude Code 2.1.295 or later), so a hook that cannot start or crashes blocks the call; on older versions such a hook lets the call through. The real control is a protected branch with required CI and code-owner review; see "Make the checks binding" in the README.
+- Bind Qdrant and Ollama to `127.0.0.1` (the compose file does) and put an authenticating reverse proxy in front of anything you expose. The compose file requires a Qdrant API key and turns off Qdrant's CORS, and the runner does not run as root.
+- The HTTP helper never follows a redirect, sends an API key over plain `http://` only to the machine itself (or to hosts you list in `MEMORY_HTTP_TRUSTED_HOSTS`, which the compose file sets to its private service names), and caps each response at 50 MB (`MEMORY_HTTP_MAX_MB`).
+- `tools/privacy_scan.py` runs in CI and fails on IPs, e-mail addresses, tokens, card-like numbers and account tails, and gitleaks scans the full history. Pass `--denylist` to the scan with a private list of your own names to check those too.
+- If you find something sensitive committed here, please open an issue without quoting the value, or contact the author through [ginojohn.com](https://ginojohn.com/contact).

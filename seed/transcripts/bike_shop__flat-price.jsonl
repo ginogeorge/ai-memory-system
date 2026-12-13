@@ -1,0 +1,7 @@
+{"role": "user", "text": "Flat-price tune-ups have been running for a month. How is it going?", "ts": "2026-11-12T18:00:00"}
+{"role": "assistant", "text": "From the booking sheet: more tune-ups booked ahead and a shorter queue on Saturdays.", "ts": "2026-11-12T18:02:00"}
+{"role": "user", "text": "The price feels a little low for the dirty bikes. Can we raise it slightly?", "ts": "2026-11-12T18:04:00"}
+{"role": "assistant", "text": "A small rise is reasonable; keep the checklist the same so customers see the same service.", "ts": "2026-11-12T18:06:00"}
+{"role": "user", "text": "Do it. A small rise in November, and put the new price on a sign in the window.", "ts": "2026-11-12T18:08:00"}
+{"role": "assistant", "text": "Noted. I will add a task to print the new flat-price sign.", "ts": "2026-11-12T18:10:00"}
+{"role": "user", "text": "Correction: the flat price includes the test ride but not parts. Parts are always quoted first.", "ts": "2026-11-12T18:12:00"}

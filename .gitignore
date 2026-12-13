@@ -1,0 +1,31 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.local.json
+settings.local.json
+*.pem
+*.key
+
+# your memory: databases, vectors, reports and transcripts never belong in git
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+vectors.json
+reports/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+
+# editors and logs
+*.log
+.DS_Store
+.idea/
+.vscode/

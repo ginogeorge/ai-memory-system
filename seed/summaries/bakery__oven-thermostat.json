@@ -1,0 +1,13 @@
+{
+  "title": "Oven thermostat drift and the repair decision",
+  "summary": "Baguettes came out pale because the deck oven ran about 15 C colder than its dial. The team decided to repair the deck oven rather than buy a second one, since a second oven would not fit in the room. The technician should leave a written service note.",
+  "decisions": [
+    "Repair the deck oven instead of buying a second one."
+  ],
+  "open_loops": [
+    "Ask the oven technician for a written service note after the repair."
+  ],
+  "corrections": [
+    "Oven temperatures are in Celsius; never convert the dial reading to Fahrenheit."
+  ]
+}

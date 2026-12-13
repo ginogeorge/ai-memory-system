@@ -1,0 +1,7 @@
+{"role": "user", "text": "A customer brought in an e-bike with a swollen battery and asked us to fix it.", "ts": "2026-11-03T18:00:00"}
+{"role": "assistant", "text": "A swollen battery is a fire risk. Did you store it anywhere?", "ts": "2026-11-03T18:02:00"}
+{"role": "user", "text": "I put it outside on the step. We have no way to test or charge it safely.", "ts": "2026-11-03T18:04:00"}
+{"role": "assistant", "text": "Then the safe policy is not to repair batteries at all and to send customers back to the maker.", "ts": "2026-11-03T18:06:00"}
+{"role": "user", "text": "Agreed. We do not repair e-bike batteries. Refer customers to the maker.", "ts": "2026-11-03T18:08:00"}
+{"role": "assistant", "text": "I will record that and draft a short line for the booking page.", "ts": "2026-11-03T18:10:00"}
+{"role": "user", "text": "Also, find out if the council has a battery drop-off point.", "ts": "2026-11-03T18:12:00"}

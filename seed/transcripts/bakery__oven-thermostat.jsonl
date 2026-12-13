@@ -1,0 +1,8 @@
+{"role": "user", "text": "The baguettes came out pale again this week. I think the oven thermostat is drifting.", "ts": "2026-09-18T18:00:00"}
+{"role": "assistant", "text": "Pale crust usually means the deck is colder than the dial says. Did you check it with the hanging thermometer?", "ts": "2026-09-18T18:02:00"}
+{"role": "user", "text": "Yes. The dial says 250 but the thermometer reads about 235. It was fine in August.", "ts": "2026-09-18T18:04:00"}
+{"role": "assistant", "text": "A 15 degree gap points at the thermostat probe. Options: replace the probe, or buy a second oven.", "ts": "2026-09-18T18:06:00"}
+{"role": "user", "text": "A second oven will not fit in the room. Let's repair it instead of buying one.", "ts": "2026-09-18T18:08:00"}
+{"role": "assistant", "text": "Agreed: repair the deck oven. I will record that decision. Do you want a written service note from the technician?", "ts": "2026-09-18T18:10:00"}
+{"role": "user", "text": "Yes, ask for a written note. And correction: the oven dial is in Celsius, not Fahrenheit, please stop converting it.", "ts": "2026-09-18T18:12:00"}
+{"role": "assistant", "text": "Noted: all oven temperatures are in Celsius. I will not convert them.", "ts": "2026-09-18T18:14:00"}

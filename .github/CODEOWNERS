@@ -1,0 +1,25 @@
+# Code owners. Everything needs the owner's review; the explicit list below is code, configuration
+# and grading, which an agent must never change on its own (see "Make the checks binding" in the README).
+# In your copy, replace @ginogeorge with your own user or team, then turn on "Require review from Code Owners"
+# in the branch protection rule for main.
+# Keep the explicit list the same as PROTECTED in claude/hooks/protect_checks.py and the deny rules in
+# .claude/settings.json (tests/test_ops.py checks that the three agree).
+
+*                     @ginogeorge
+
+/memory/              @ginogeorge
+/memory_mcp/          @ginogeorge
+/tools/               @ginogeorge
+/runner/              @ginogeorge
+/examples/            @ginogeorge
+/schema/              @ginogeorge
+/checks/              @ginogeorge
+/tests/               @ginogeorge
+/.github/             @ginogeorge
+/.claude/             @ginogeorge
+/claude/hooks/        @ginogeorge
+/.gitleaks.toml       @ginogeorge
+/.gitignore           @ginogeorge
+/pyproject.toml       @ginogeorge
+/docker-compose.yml   @ginogeorge
+/.env.example         @ginogeorge

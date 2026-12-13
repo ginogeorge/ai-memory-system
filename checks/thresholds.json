@@ -1,0 +1,5 @@
+{
+  "k": 5,
+  "min_recall": 0.85,
+  "min_questions": 12
+}

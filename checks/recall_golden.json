@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "note": "Each question lists source ids that answer it; one hit in the top k counts. Edit only with a human reviewer.",
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "decision",
+      "question": "Why did we switch the sourdough to a long cold ferment?",
+      "expected": [
+        "decision:bakery:2"
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "decision",
+      "question": "Should we buy a second deck oven or repair the one we have?",
+      "expected": [
+        "decision:bakery:3"
+      ]
+    },
+    {
+      "id": "q03",
+      "kind": "decision",
+      "question": "Which days do wholesale deliveries go out?",
+      "expected": [
+        "decision:bakery:4"
+      ]
+    },
+    {
+      "id": "q04",
+      "kind": "decision",
+      "question": "What is the policy on flat prices for a bike tune-up?",
+      "expected": [
+        "decision:bike_shop:1",
+        "chat:bike_shop__flat-price",
+        "file:bike-shop/memory/pricing.md"
+      ]
+    },
+    {
+      "id": "q05",
+      "kind": "decision",
+      "question": "Can a customer bring in an e-bike battery to be repaired?",
+      "expected": [
+        "decision:bike_shop:4",
+        "chat:bike_shop__ebike-battery"
+      ]
+    },
+    {
+      "id": "q06",
+      "kind": "decision",
+      "question": "How are garden plots given out to new members?",
+      "expected": [
+        "decision:garden:1"
+      ]
+    },
+    {
+      "id": "q07",
+      "kind": "document",
+      "question": "How often do I feed the sourdough starter?",
+      "expected": [
+        "doc:folder:sourdough-starter-care"
+      ]
+    },
+    {
+      "id": "q08",
+      "kind": "document",
+      "question": "Which allergens have to be declared on bread and pastry?",
+      "expected": [
+        "doc:folder:allergen-labelling-checklist"
+      ]
+    },
+    {
+      "id": "q09",
+      "kind": "document",
+      "question": "What are the steps in a standard bike tune-up?",
+      "expected": [
+        "doc:folder:bike-tune-up-checklist"
+      ]
+    },
+    {
+      "id": "q10",
+      "kind": "document",
+      "question": "How can I tell that brake pads are worn out?",
+      "expected": [
+        "doc:folder:brake-pad-wear-guide"
+      ]
+    },
+    {
+      "id": "q11",
+      "kind": "document",
+      "question": "Who tops up the water barrels and when do we water in summer?",
+      "expected": [
+        "doc:folder:garden-watering-rota",
+        "decision:garden:3"
+      ]
+    },
+    {
+      "id": "q12",
+      "kind": "document",
+      "question": "What can I put in the compost bins?",
+      "expected": [
+        "doc:folder:compost-rules",
+        "decision:garden:4",
+        "file:garden/memory/water_and_compost.md"
+      ]
+    },
+    {
+      "id": "q13",
+      "kind": "chat",
+      "question": "What was said about the oven thermostat drifting?",
+      "expected": [
+        "chat:bakery__oven-thermostat"
+      ]
+    },
+    {
+      "id": "q14",
+      "kind": "chat",
+      "question": "The conversation about rats and the compost signs",
+      "expected": [
+        "chat:garden__compost-signs"
+      ]
+    },
+    {
+      "id": "q15",
+      "kind": "chat",
+      "question": "Raising the flat tune-up price after the first month",
+      "expected": [
+        "chat:bike_shop__flat-price"
+      ]
+    },
+    {
+      "id": "q16",
+      "kind": "memory file",
+      "question": "Where is the shed key kept and who holds it?",
+      "expected": [
+        "file:garden/memory/shed_and_tools.md",
+        "decision:garden:2"
+      ]
+    },
+    {
+      "id": "q17",
+      "kind": "memory file",
+      "question": "What temperature and how long to bake baguettes in the deck oven?",
+      "expected": [
+        "file:bakery/memory/oven_notes.md"
+      ]
+    },
+    {
+      "id": "q18",
+      "kind": "memory file",
+      "question": "When is flour ordered and when does it arrive?",
+      "expected": [
+        "file:bakery/memory/supplier_notes.md"
+      ]
+    },
+    {
+      "id": "q19",
+      "kind": "auto-memory",
+      "question": "How long should my answers be?",
+      "expected": [
+        "auto:feedback_short_answers.md"
+      ]
+    },
+    {
+      "id": "q20",
+      "kind": "auto-memory",
+      "question": "What date format do we use in notes?",
+      "expected": [
+        "auto:feedback_iso_dates.md"
+      ]
+    },
+    {
+      "id": "q21",
+      "kind": "task",
+      "question": "Order more proofing baskets",
+      "expected": [
+        "task:bakery:1"
+      ]
+    }
+  ]
+}

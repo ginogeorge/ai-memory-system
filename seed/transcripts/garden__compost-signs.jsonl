@@ -1,0 +1,7 @@
+{"role": "user", "text": "There were rats near the compost bins in October.", "ts": "2026-11-08T18:00:00"}
+{"role": "assistant", "text": "That usually means cooked food or bread went into the bins. Are there signs?", "ts": "2026-11-08T18:02:00"}
+{"role": "user", "text": "No signs. People have been adding leftovers.", "ts": "2026-11-08T18:04:00"}
+{"role": "assistant", "text": "I suggest signs saying plant waste only, with a list of what to keep out.", "ts": "2026-11-08T18:06:00"}
+{"role": "user", "text": "Do that. Compost bins are for plant waste only. No cooked food, meat or bread.", "ts": "2026-11-08T18:08:00"}
+{"role": "assistant", "text": "I will record the rule. Do you want a new lid for bin two as well?", "ts": "2026-11-08T18:10:00"}
+{"role": "user", "text": "Yes, order a new lid for bin two. Then check again in a month for rat sightings.", "ts": "2026-11-08T18:12:00"}

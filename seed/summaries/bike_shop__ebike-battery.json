@@ -1,0 +1,11 @@
+{
+  "title": "E-bike battery repairs: a no",
+  "summary": "A customer asked the shop to fix a swollen e-bike battery. Without a safe way to test or store batteries, the shop will not repair them and will refer customers to the maker. The owner wants to know where batteries can be dropped off.",
+  "decisions": [
+    "Do not repair e-bike batteries; refer customers to the maker."
+  ],
+  "open_loops": [
+    "Find out whether the council has an e-bike battery drop-off point."
+  ],
+  "corrections": []
+}

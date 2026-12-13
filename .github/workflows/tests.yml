@@ -1,0 +1,99 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: unit tests
+        run: python -m unittest discover -s tests -v
+      - name: offline demo
+        run: python examples/demo.py
+      - name: seed the sample and run the recall regression (hash embedder)
+        env:
+          EMBEDDER: hash
+          MEMORY_DATA_DIR: ${{ runner.temp }}/memory-data
+        run: |
+          python -m memory.seed --hash
+          python -m memory.regress
+      - name: privacy scan
+        run: python tools/privacy_scan.py --quiet .
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: make a random Qdrant API key for this run (never printed)
+        run: |
+          key="$(openssl rand -hex 24)"
+          echo "::add-mask::$key"
+          umask 077
+          printf 'QDRANT_API_KEY=%s\n' "$key" > .env
+          printf 'QDRANT_API_KEY=%s\n' "$key" >> "$GITHUB_ENV"
+      - name: start Qdrant from docker-compose.yml
+        run: docker compose up -d qdrant
+      - name: wait until Qdrant is ready
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:6333/readyz > /dev/null; then echo "qdrant ready after $i tries"; exit 0; fi
+            sleep 2
+          done
+          docker compose logs qdrant
+          echo "qdrant did not become ready"; exit 1
+      - name: Qdrant refuses a request without the key
+        run: |
+          code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:6333/collections)"
+          echo "without key: HTTP $code"
+          test "$code" = "401" -o "$code" = "403"
+          curl -fsS -o /dev/null -H "api-key: $QDRANT_API_KEY" http://127.0.0.1:6333/collections
+          echo "with key: ok"
+      - name: seed against the real Qdrant
+        env:
+          EMBEDDER: hash
+          QDRANT_URL: http://127.0.0.1:6333
+          MEMORY_DATA_DIR: ${{ runner.temp }}/memory-data
+        run: python -m memory.seed --hash
+      - name: recall answers from Qdrant
+        env:
+          EMBEDDER: hash
+          QDRANT_URL: http://127.0.0.1:6333
+          MEMORY_DATA_DIR: ${{ runner.temp }}/memory-data
+        run: |
+          python -m memory.recall "how do I feed the sourdough starter" --json -k 5 > recall.json
+          python -c "import json; ids = [r['id'] for r in json.load(open('recall.json'))]; assert 'doc:folder:sourdough-starter-care' in ids, ids; print('recall ok:', ids)"
+      - name: recall regression against the real Qdrant
+        env:
+          EMBEDDER: hash
+          QDRANT_URL: http://127.0.0.1:6333
+          MEMORY_DATA_DIR: ${{ runner.temp }}/memory-data
+        run: python -m memory.regress
+      - name: stop Qdrant
+        if: always()
+        run: docker compose down -v
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: gitleaks over the full history
+        run: |
+          docker run --rm -v "$PWD:/repo" --entrypoint sh ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            -c "git config --global --add safe.directory /repo && gitleaks detect --source /repo -v --redact"

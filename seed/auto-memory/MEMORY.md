@@ -1,0 +1,4 @@
+- [Short answers](feedback_short_answers.md): keep replies short and put the answer first
+- [ISO dates](feedback_iso_dates.md): write dates as YYYY-MM-DD in notes and tables
+- [Where secrets live](reference_where_secrets_live.md): secrets are named by location, never written down
+- [Working style](user_working_style.md): the user reviews work in the morning and wants a short handover

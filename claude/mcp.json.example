@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "memory-sql": {
+      "command": "python",
+      "args": [
+        "-m",
+        "memory_mcp.memory_sql"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/ai-memory-system",
+        "MEMORY_DB": "data/memory.db"
+      }
+    },
+    "memory-writer": {
+      "command": "python",
+      "args": [
+        "-m",
+        "memory_mcp.memory_writer"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/ai-memory-system",
+        "MEMORY_DB": "data/memory.db"
+      }
+    },
+    "memory-vector": {
+      "command": "python",
+      "args": [
+        "-m",
+        "memory_mcp.memory_vector"
+      ],
+      "env": {
+        "PYTHONPATH": "/path/to/ai-memory-system",
+        "MEMORY_DATA_DIR": "data",
+        "QDRANT_URL": "http://127.0.0.1:6333",
+        "QDRANT_API_KEY": "${QDRANT_API_KEY}",
+        "EMBEDDER": "ollama",
+        "OLLAMA_URL": "http://127.0.0.1:11434"
+      }
+    }
+  }
+}

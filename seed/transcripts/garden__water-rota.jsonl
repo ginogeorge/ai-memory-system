@@ -1,0 +1,7 @@
+{"role": "user", "text": "The water bill doubled in July. I think too many people were using the hose.", "ts": "2026-10-12T18:00:00"}
+{"role": "assistant", "text": "That is likely. The four barrels are meant to cover established plots.", "ts": "2026-10-12T18:02:00"}
+{"role": "user", "text": "Let's say the hose is for seedlings only in summer. Everything else comes from the barrels.", "ts": "2026-10-12T18:04:00"}
+{"role": "assistant", "text": "And who fills the barrels?", "ts": "2026-10-12T18:06:00"}
+{"role": "user", "text": "The Saturday rota. The rota lead will check the levels and report any barrel under a quarter full.", "ts": "2026-10-12T18:08:00"}
+{"role": "assistant", "text": "I will record the decision and the rota rule.", "ts": "2026-10-12T18:10:00"}
+{"role": "user", "text": "One correction: there are four barrels, not three. Please fix that wherever it is written.", "ts": "2026-10-12T18:12:00"}

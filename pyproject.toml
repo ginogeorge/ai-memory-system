@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-memory-system"
+version = "0.1.0"
+description = "A layered memory for AI agents: SQL for facts, vectors for recall, files for instructions, with change-only nightly jobs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+authors = [{ name = "Gino John" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://ginojohn.com/ai-memory-system"
+
+[tool.setuptools]
+packages = ["memory", "memory_mcp"]

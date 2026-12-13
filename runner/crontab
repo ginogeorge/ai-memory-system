@@ -1,0 +1,12 @@
+# Times are UTC. Fields: minute hour day-of-month month day-of-week, then the command.
+# Every job runs under the heartbeat wrapper, so each one leaves a row in job_runs.
+# runner/schedule.py runs only "python -m memory.<module> ..." commands, and after "--" only
+# "python -m memory.<module> ..." again (see parse_crontab).
+
+30 22 * * *   python -m memory.heartbeat run --job harvest         -- python -m memory.harvest
+0 23 * * *    python -m memory.heartbeat run --job chat_embed      -- python -m memory.chat_embed
+30 23 * * *   python -m memory.heartbeat run --job projectsync     -- python -m memory.projectsync
+30 0 * * *    python -m memory.heartbeat run --job memsync         -- python -m memory.memsync
+0 2 * * *     python -m memory.heartbeat run --job doc_ingest      -- python -m memory.doc_ingest
+0 6 1 * *     python -m memory.heartbeat run --job hygiene         -- python -m memory.hygiene
+0 * * * *     python -m memory.heartbeat run --job heartbeat_check -- python -m memory.heartbeat check

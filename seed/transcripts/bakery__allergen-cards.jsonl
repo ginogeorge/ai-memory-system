@@ -1,0 +1,7 @@
+{"role": "user", "text": "A regular customer asked if the seeded rye has nuts and it took us two minutes to find out.", "ts": "2026-11-20T18:00:00"}
+{"role": "assistant", "text": "That is slow for an allergen question. What do you have at the counter today?", "ts": "2026-11-20T18:02:00"}
+{"role": "user", "text": "Just one handwritten sign by the till and it is out of date.", "ts": "2026-11-20T18:04:00"}
+{"role": "assistant", "text": "I suggest a printed card for every product, with the allergens and a line about nuts and sesame in the shared kitchen.", "ts": "2026-11-20T18:06:00"}
+{"role": "user", "text": "Good. Print a card for every product on the counter, and review them every quarter.", "ts": "2026-11-20T18:08:00"}
+{"role": "assistant", "text": "I will record the decision. Who owns the cards?", "ts": "2026-11-20T18:10:00"}
+{"role": "user", "text": "The counter lead. Also please remind me to update the sign by the till this week.", "ts": "2026-11-20T18:12:00"}

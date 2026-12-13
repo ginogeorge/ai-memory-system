@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/memory/**)",
+      "Edit(/memory_mcp/**)",
+      "Edit(/tools/**)",
+      "Edit(/runner/**)",
+      "Edit(/examples/**)",
+      "Edit(/schema/**)",
+      "Edit(/checks/**)",
+      "Edit(/tests/**)",
+      "Edit(/.github/**)",
+      "Edit(/.claude/**)",
+      "Edit(/claude/hooks/**)",
+      "Edit(/.git/**)",
+      "Edit(/.gitleaks.toml)",
+      "Edit(/.gitignore)",
+      "Edit(/pyproject.toml)",
+      "Edit(/docker-compose.yml)",
+      "Edit(/.env.example)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/claude/hooks/run_hook.sh\"",
+            "onFailure": "block",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
